@@ -1,6 +1,6 @@
 # Workload Validation Loop · 訓練程式驗證迴圈
 
-*Han Yu (Heidi) Wang · December 7, 2026 · 王涵宇 · 2026年12月7日*
+*Han Yu (Heidi) Wang · December 7, 2026, updated December 10, 2026 · 王涵宇 · 2026年12月7日，12月10日更新*
 
 **English** · [中文](#中文)
 
@@ -33,6 +33,8 @@ what it does, the results and the limits.
 
 ![Speed test results](images/speed.png)
 
+*The "small extra op" case costs about 5%, right on the line, so its speed verdict can vary between runs. A close call is now re-timed in a second, independent session, and if the two disagree the answer is "inconclusive", never a pass on one run and a fail on the next.*
+
 | Planted problem | What the system reported |
 |---|---|
 | Loss not divided across gradient accumulation | Forward pass identical, every gradient **exactly 2.000×** too large. Found the commit and verified the fix |
@@ -40,7 +42,7 @@ what it does, the results and the limits.
 | Two separate slowdowns behind one failure (1.44×) | Fixed the first, saw the check still failing, searched again and found the second |
 | Random noise added to an output | Found the commit, but **escalated to a person**, because a revert doesn't explain randomness |
 
-- 5 of 5 saved cases solved on replay. 11 of 11 tests pass.
+- 5 of 5 saved cases solved on replay. 12 of 12 tests pass.
 - **It caught one of my own mistakes.** I had labeled one change "harmless", and
   the speed test showed it was about 16–20% slower. It was right.
 
@@ -73,6 +75,8 @@ what it does, the results and the limits.
 
 ![速度測試結果](images/speed.png)
 
+*「多一個小運算」的案例大約慢5%，剛好在線上，所以每次跑的速度判定可能不同。現在遇到接近門檻的情況，會用第二次獨立計時再確認；兩次不一致就判定「無法確定」，不會這次通過、下次失敗。*
+
 | 藏進去的問題 | 系統的報告 |
 |---|---|
 | 梯度累積時損失沒有除以步數 | 前向計算完全一樣，每個梯度都**剛好大了2.000倍**。找到那次提交，修正也驗證通過 |
@@ -80,7 +84,7 @@ what it does, the results and the limits.
 | 一個速度問題背後其實有兩次變慢（1.44倍） | 修好第一個後發現還沒過，再找一次，找到第二個 |
 | 輸出被加了隨機雜訊 | 找到那次提交，但**交給人處理**，因為撤回不能解釋隨機性 |
 
-- 重播5個案例，5個都解出來。11項測試全部通過。
+- 重播5個案例，5個都解出來。12項測試全部通過。
 - **它抓到了我自己的錯。** 我把某次修改標成「無害」，速度測試卻顯示它慢了約16–20%。它是對的。
 
 ## 限制
