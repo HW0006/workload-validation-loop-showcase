@@ -12,6 +12,12 @@ what it does, the results and the limits.
 
 ![How it works](images/flow.png)
 
+## Watch it run
+
+[![A real run: checks fail, the culprit commits are found, fixes are verified, and noise is escalated to a person](images/demo.gif)](https://drive.google.com/file/d/11Tm5bqkH4M3cnZpaPzrSLGBO9NbfQCn1/view)
+
+**[▶ Watch the real run (2:32)](https://drive.google.com/file/d/11Tm5bqkH4M3cnZpaPzrSLGBO9NbfQCn1/view)**: unedited, at commit 0607089 on a CPU. It finds each culprit commit, verifies the fixes, escalates random noise to a person, replays 5 of 5 saved cases, and passes its tests. Sped up in the preview above.
+
 ## What it does
 
 - **Cheap checks first.** Correctness checks that take seconds run first. If
@@ -62,6 +68,12 @@ what it does, the results and the limits.
 一個在大家信任之前，先檢查每一次AI訓練程式修改的系統。出問題時，它會找出是哪一次修改造成的，指出模型裡從哪裡開始算錯，證明修正有效；證據不夠時，就交給人判斷。完整程式碼放在私人儲存庫，這一頁只說明它做什麼、結果和限制。
 
 ![運作流程](images/flow.png)
+
+## 看它實際運作
+
+[![實際執行：檢查失敗、找出出錯的提交、驗證修正，雜訊交給人判斷](images/demo.gif)](https://drive.google.com/file/d/11Tm5bqkH4M3cnZpaPzrSLGBO9NbfQCn1/view)
+
+**[▶ 觀看實際執行影片（2:32）](https://drive.google.com/file/d/11Tm5bqkH4M3cnZpaPzrSLGBO9NbfQCn1/view)**：未剪輯，在 CPU 上執行 commit 0607089。它找出每個出錯的提交、驗證修正、把隨機雜訊交給人判斷、重播 5 個存下的案例全部通過，測試也全部通過。上方預覽為加速版。
 
 ## 它做什麼
 
